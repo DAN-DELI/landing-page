@@ -1,0 +1,276 @@
+:root {
+  /* 🎶 Paleta para el estudio musical */
+  --color-principal: #1e1e1e;
+  --color-secundario: #2c3e50;
+  --color-item: #e67e22;
+  --color-fondo: #f4f4f4;
+  --radio-borde: 20px;
+  --fuente-titulo: 60px;
+  --fuente-parrafo: 15px;
+}
+
+/* === ESTILOS BASE === */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: var(--color-fondo);
+}
+
+/* === NAV SUPERIOR === */
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: var(--color-fondo);
+  text-align: center;
+  line-height: 50px;
+  z-index: 1000;
+}
+
+.topnav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topnav li {
+  display: inline-block;
+  margin: 0 100px;
+}
+
+.topnav a {
+  color: var(--color-principal);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.fa-phone {
+  color: var(--color-item);
+  padding-left: 3px;
+  font-size: 13px;
+  background-color: var(--color-secundario);
+  padding: 6px;
+  border-radius: 50%;
+
+}
+
+
+.topnav a:hover {
+  color: var(--color-acento);
+}
+
+/* === NAV LATERAL === */
+.leftnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 100%;
+  background: var(--color-principal);
+  text-align: center;
+  z-index: 1001;
+}
+
+.leftnav .leftnav__signo--bajar {
+  margin-top: 63vh;
+}
+
+.leftnav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.leftnav li {
+  margin: 30px 0;
+}
+
+.leftnav i {
+  font-size: 22px;
+  color: var(--color-item);
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+main {
+  margin-left: 70px;
+  margin-top: 39px;
+  padding: 20px;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: table;
+  table-layout: fixed;
+}
+
+/* === SECCIÓN IZQUIERDA (presentación) === */
+.presentacion {
+  display: table-cell;
+  vertical-align: middle;
+  width: 500px;
+  background: var(--color-secundario);
+  color: white;
+  padding: 40px;
+  border-radius: 10px 0 0 10px;
+  position: relative;
+}
+
+.presentacion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('files/vinyl-5011446_1280.jpg') no-repeat center/cover;
+  opacity: 0.3;
+  border-radius: 10px 0 0 10px;
+}
+
+.presentacion h1 {
+  font-size: var(--fuente-titulo);
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+  line-height: 65px;
+}
+
+.presentacion .texto {
+  padding-top: 110px;
+}
+
+.texto h1 span {
+  color: var(--color-item);
+}
+
+.presentacion p {
+  font-size: var(--fuente-parrafo);
+  margin: 15px 0;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 35px;
+}
+
+.presentacion .btn:is(a, button) {
+  background: var(--color-item);
+  color: white;
+  border-radius: var(--radio-borde);
+  text-decoration: none;
+  padding: 10px 20px;
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+
+.fa-play  {
+  color: #1e1e1e;
+  padding-left: 3px;
+  font-size: 13px;
+  padding-bottom: 4px;
+}
+
+.fa-circle-info {
+  color:#1e1e1e;
+}
+
+.presentacion .btn:hover {
+  background: #cf6d1a;
+}
+
+/* === SECCIÓN DERECHA (formulario) === */
+.formulario {
+  display: table-cell;
+  vertical-align: middle;
+  background: #fff;
+  padding: 40px;
+  width: 400px;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.formulario h2 {
+  text-align: center;
+  color: var(--color-item);
+  margin-top: 0;
+}
+
+.formulario label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+/* ==== Agrega las primeras 2 filas del form en una sola ==== */
+.formulario__conjunto {
+  font-size: 0;
+}
+
+.formulario__conjunto--alinea {
+  display: inline-block;
+  width: 48%;
+  font-size: 16px;
+  margin-right: 4%;
+}
+
+.formulario__conjunto--alinea:last-child {
+  margin-right: 0;
+}
+/* ==== fin del proceso anterior ====*/
+
+.formulario input:not([type="submit"]) {
+  width: 95%;
+  padding: 8px;
+  border-radius: 20px;
+  border: 2px solid #ccc;
+  margin-bottom: 15px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* selector de estado válido/ inválido */
+.formulario input:valid {
+  border-color: green;
+}
+
+.formulario input:invalid {
+  border-color: red;
+}
+
+/* Botón de enviar */
+.formulario button {
+  width: 100%;
+  background: var(--color-item);
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* Icono del boton */
+.fa-play--abajo  {
+  position: relative;
+  top: 1px;
+  color: #1e1e1e;
+  padding-left: 3px;
+  font-size: 13px;
+}
+
+.formulario button:hover {
+  background: #cf6d1a;
+}
+
+.formulario label[for^="n"]::before {
+  content: "🎤";
+  margin-right: 5px;
+}
+
+.formulario label[for="correo"]::before {
+  content: "📧";
+}
+
+.formulario label[for="telefono"]::before {
+  content: "📞";
+}
+
